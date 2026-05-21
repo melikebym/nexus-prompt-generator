@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus AI</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-logo" onclick="switchSection('home')"><img src="images/ai.png" alt="AI"
+                    style="height: 24px; width: auto; vertical-align: middle; margin-right: 8px;"> Nexus AI</div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-target="home">Anasayfa</button>
+                <button class="nav-btn" data-target="studio">Stüdyo</button>
+                <button class="nav-btn" data-target="engineering">Prompt Mühendisliği</button>
+                <button class="nav-btn" data-target="visual">Görsel Üretimi</button>
+                <button class="nav-btn" data-target="debug">Kod &amp; Hata Ayıklama</button>
+                <button class="nav-btn" data-target="ai-agent"
+                    style="color: var(--primary-color); font-weight: 600;">Nexus AI <span
+                        style="font-size: 0.6rem; vertical-align: super; background: var(--primary-color); color: white; padding: 2px 4px; border-radius: 4px; margin-left: 2px;">BETA</span></button>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <!-- BÖLÜM 1: ANASAYFA -->
+        <section id="home" class="page-section active">
+            <!-- HERO SECTION -->
+            <div class="hero">
+                <div class="hero-badge">
+                    <img src="images/stars.png" alt="Stars"
+                        style="height: 16px; width: auto; vertical-align: middle; margin-right: 6px;">
+                    Nexus Studio v1.0 Yayında
+                </div>
+                <h1 class="hero-title">Yapay Zeka Potansiyelini<br><span class="text-gradient">Maksimuma Çıkarın.</span>
+                </h1>
+                <p class="hero-subtitle">Gelişmiş prompt mühendisliği araçları, versiyon kontrolü ve dinamik stüdyomuz
+                    ile büyük dil modellerinden (LLM) en yüksek verimi alın. Fikirlerinizi üretime saniyeler içinde
+                    taşıyın.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="switchSection('studio')">
+                        Stüdyoyu Başlat
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                    <button class="btn btn-outline btn-large" onclick="switchSection('engineering')">
+                        Dökümanları İncele
+                    </button>
+                </div>
+            </div>
+
+            <!-- YENİ: TRUSTED BY (SOSYAL KANIT) BÖLÜMÜ -->
+            <div class="trusted-brands-section" style="text-align: center; margin: 40px 0 80px 0; opacity: 0.7;">
+                <p style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+                    Dünyanın Öncü Teknoloji Ekipleri Tarafından Güveniliyor</p>
+                <div class="brand-logos"
+                    style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; align-items: center;">
+                    <!-- Gerçek projede buralara logo SVG'leri gelecek -->
+                    <span style="font-weight: 600; font-size: 1.2rem; color: var(--text-muted);">Acme Corp</span>
+                    <span style="font-weight: 600; font-size: 1.2rem; color: var(--text-muted);">GlobalTech</span>
+                    <span style="font-weight: 600; font-size: 1.2rem; color: var(--text-muted);">Innovate Inc.</span>
+                    <span style="font-weight: 600; font-size: 1.2rem; color: var(--text-muted);">Nexus Labs</span>
+                </div>
+            </div>
+
+            <!-- PRODUCT HIGHLIGHT SECTION -->
+            <div class="product-highlight">
+                <div class="ph-header">
+                    <h2>Bir Kere Üretin, Her Yerde Dağıtın.</h2>
+                    <p>İhtiyacınız olan karmaşık AI promptlarını merkezi bir sistemde tasarlayın, test edin ve API'miz
+                        ile saniyeler içinde ürünlerinize entegre edin. Eskisinden çok daha hızlı ve ölçeklenebilir bir
+                        deneyim.</p>
+                </div>
+                <div class="ph-container">
+                    <div class="ph-tabs">
+                        <button class="ph-tab active" data-img="dashboard">
+                            <h4>Tam Donanımlı Stüdyo</h4>
+                            <p>Promptlarınızı yönetin, A/B testleri yapın, dinamik değişkenler ekleyerek model
+                                maliyetlerini optimize edin.</p>
+                        </button>
+                        <button class="ph-tab" data-img="visual">
+                            <h4>Görsel Üretim Motoru</h4>
+                            <p>Midjourney V6 ve DALL-E 3 için negatif promptlar, stil referansları ve sinematik kalitede
+                                metinler oluşturun.</p>
+                        </button>
+                        <button class="ph-tab" data-img="code">
+                            <h4>Akıllı Hata Ayıklama</h4>
+                            <p>Kodunuzu onarın, güvenlik açıklarını tarayın ve yapay zeka ile otomatik CI/CD entegreli
+                                testler yazın.</p>
+                        </button>
+                    </div>
+                    <div class="ph-visual">
+                        <!-- Görselinize şık bir gölge/border efekti eklemek için CSS tarafında ph-visual img'e stil verebilirsiniz -->
+                        <img src="images/nexus_dashboard.png" id="ph-image" alt="Nexus Studio Interface Demo" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODERN FEATURES SECTION -->
+            <div class="linear-benefits-section" style="margin-top: 100px; margin-bottom: 80px;">
+                <div class="ph-header" style="text-align: center; margin-bottom: 50px;">
+                    <div class="hero-badge" style="display: inline-block; margin-bottom: 15px;">Özellikler</div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Sınırları Zorlayan Altyapı</h2>
+                    <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 700px; margin: 0 auto;">
+                        Geliştiriciler ve tasarımcılar için özel olarak optimize edilmiş, ölçeklenebilir ve güvenli araç
+                        seti.</p>
+                </div>
+
+                <div class="features-grid-modern"
+                    style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto;">
+
+                    <div class="feature-card-modern">
+                        <div class="feature-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Amaca Yönelik Tasarlandı</h3>
+                        <p>Nexus AI, dünya standartlarında yapay zeka entegrasyonu sunan ekiplerin pratikleri baz
+                            alınarak kusursuzlaştırılmıştır.</p>
+                    </div>
+
+                    <div class="feature-card-modern">
+                        <div class="feature-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                                <rect x="9" y="9" width="6" height="6"></rect>
+                                <line x1="9" y1="1" x2="9" y2="4"></line>
+                                <line x1="15" y1="1" x2="15" y2="4"></line>
+                                <line x1="9" y1="20" x2="9" y2="23"></line>
+                                <line x1="15" y1="20" x2="15" y2="23"></line>
+                                <line x1="20" y1="9" x2="23" y2="9"></line>
+                                <line x1="20" y1="14" x2="23" y2="14"></line>
+                                <line x1="1" y1="9" x2="4" y2="9"></line>
+                                <line x1="1" y1="14" x2="4" y2="14"></line>
+                            </svg>
+                        </div>
+                        <h3>Yapay Zeka Destekli</h3>
+                        <p>İnsanlar ve yapay zeka ajanları tarafından paylaşılan iş akışları için tasarlandı. Fikir
+                            aşamasından son ürüne kadar yanınızda.</p>
+                    </div>
+
+                    <div class="feature-card-modern">
+                        <div class="feature-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                        <h3>Hız İçin Optimize Edildi</h3>
+                        <p>Gürültüyü azaltır ve momentumu geri kazandırır. Ekiplerin yüksek hız ve odakla ürün
+                            geliştirmesine olanak tanır.</p>
+                    </div>
+
+                    <div class="feature-card-modern">
+                        <div class="feature-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h3>Kurumsal Düzey Güvenlik</h3>
+                        <p>Veri gizliliğine önem veriyoruz. Tüm promptlarınız ve verileriniz SOC2 ve GDPR
+                            standartlarıyla tam uyum içinde şifrelenir.</p>
+                    </div>
+
+                    <div class="feature-card-modern">
+                        <div class="feature-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <h3> API ve SDK Desteği</h3>
+                        <p>Nexus Studio'yu mevcut platformunuza saniyeler içinde entegre edin. Kapsamlı API ve popüler
+                            diller için SDK'larımızla üretime hızla geçin.</p>
+                    </div>
+
+                    <div class="feature-card-modern">
+                        <div class="feature-icon-wrapper">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="20" x2="12" y2="10"></line>
+                                <line x1="18" y1="20" x2="18" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="16"></line>
+                            </svg>
+                        </div>
+                        <h3>Gelişmiş Analiz ve İzleme</h3>
+                        <p>Prompt performanslarını izleyin, model maliyetlerini analiz edin ve ekiplerinizin
+                            verimliliğini gerçek zamanlı verilerle optimize edin.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PARALLEL EXECUTION SECTION -->
+            <div class="parallel-feature-section"
+                style="display: flex; flex-wrap: wrap; align-items: center; gap: 60px; margin-top: 100px; padding: 60px 40px; background: linear-gradient(135deg, rgba(0, 122, 255, 0.03) 0%, transparent 100%); border-radius: 24px; border: 1px solid rgba(0,0,0,0.05);">
+
+                <!-- Sol Metin ve Özellikler -->
+                <div class="parallel-content" style="flex: 1; min-width: 350px;">
+                    <div class="hero-badge"
+                        style="display: inline-block; margin-bottom: 20px; background: rgba(0, 122, 255, 0.1); color: #007aff; border: none;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="vertical-align: middle; margin-right: 4px;">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        Yeni Nesil Mimari
+                    </div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2;">Zaman Sınırlarını
+                        Aşan<br><span class="text-gradient">Paralel İşlem Motoru.</span></h2>
+                    <p style="font-size: 1.1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 30px;">
+                        Nexus Prompt Studio, tek satır dizi (thread) mantığıyla değil, eşzamanlı mimariyle çalışır. Tek
+                        bir tıklamayla aynı promptu farklı modellerde aynı anda test edin, karşılaştırın veya devasa
+                        veri setlerinizi saniyeler içinde işleyin.
+                    </p>
+
+                    <ul
+                        style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 20px;">
+                        <li style="display: flex; align-items: flex-start; gap: 15px;">
+                            <div
+                                style="min-width: 28px; height: 28px; border-radius: 50%; background: #007aff; color: white; display: flex; align-items: center; justify-content: center; margin-top: 2px;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="margin: 0 0 5px 0; font-size: 1.1rem;">Canlı A/B Testleri</h4>
+                                <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
+                                    Promptlarınızı farklı LLM'ler (GPT-4, Claude, Gemini) üzerinde eşzamanlı
+                                    çalıştırarak kalite ve maliyet optimizasyonu yapın.</p>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 15px;">
+                            <div
+                                style="min-width: 28px; height: 28px; border-radius: 50%; background: #007aff; color: white; display: flex; align-items: center; justify-content: center; margin-top: 2px;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="margin: 0 0 5px 0; font-size: 1.1rem;">Toplu İşlem (Batch Processing)</h4>
+                                <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
+                                    Binlerce girdiyi içeren Excel veya JSON verilerinizi sıraya sokmak yerine aynı anda
+                                    asenkron olarak işleyin.</p>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 15px;">
+                            <div
+                                style="min-width: 28px; height: 28px; border-radius: 50%; background: #007aff; color: white; display: flex; align-items: center; justify-content: center; margin-top: 2px;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="margin: 0 0 5px 0; font-size: 1.1rem;">Gecikmesiz Kullanıcı Deneyimi</h4>
+                                <p style="margin: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
+                                    Arka planda çalışan paralel worker'lar sayesinde, stüdyo arayüzünde asla donma veya
+                                    beklemeyle karşılaşmazsınız.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Sağ Görsel Sunumu -->
+                <div class="parallel-visual" style="flex: 1; min-width: 350px; position: relative;">
+
+                    <div
+                        style="width: 100%; aspect-ratio: 16/10; background: rgba(255, 255, 255, 0.02); border-radius: 16px; border: 1px dashed rgba(255, 255, 255, 0.1); position: relative;">
+
+                        <img src="images/nexus_parallel_execution.png" alt=""
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;"
+                            onerror="this.style.opacity='0';" />
+
+                        <div class="floating-badge"
+                            style="position: absolute; bottom: -20px; left: -20px; background: rgba(20, 20, 25, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 15px 25px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; animation: float 3s ease-in-out infinite;">
+                            <span
+                                style="display: block; min-width: 10px; height: 10px; background: #34c759; border-radius: 50%; box-shadow: 0 0 12px rgba(52, 199, 89, 0.6);"></span>
+                            <span style="font-weight: 600; font-size: 0.95rem; color: #ffffff; white-space: nowrap;">3
+                                Model Aktif & İşleniyor</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COMPANY OVERVIEW SECTION -->
+            <div class="company-section" style="margin-top: 100px;">
+                <div class="company-text">
+                    <div class="hero-badge" style="display: inline-block; margin-bottom: 15px;">Misyonumuz</div>
+                    <h2>Geleceğin Arayüzünü İnşa Ediyoruz</h2>
+                    <p>Nexus AI olarak, mühendislerin, tasarımcıların ve ürün ekiplerinin yapay zeka ile olan
+                        etkileşimini temelden değiştiriyoruz. Amacımız, karmaşık LLM (Büyük Dil Modeli) operasyonlarını
+                        soyutlayarak, sizin sadece harika ürünler geliştirmeye odaklanmanızı sağlamak.</p>
+                    <p style="margin-bottom: 30px;">Bugün Fortune 500 şirketlerinden çevik startuplara kadar binlerce
+                        ekip, üretim süreçlerini Nexus ile güçlendiriyor.</p>
+
+                    <div class="company-stats">
+                        <div class="stat-box">
+                            <span class="stat-num">50M+</span>
+                            <span class="stat-label">İşlenen İstek / Ay</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num">12ms</span>
+                            <span class="stat-label">Ortalama Gecikme</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num">%99.99</span>
+                            <span class="stat-label">Uptime SLA</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="company-image">
+                    <img src="images/nexus_company_simple.png" alt="Nexus Global Infrastructure"
+                        style="border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);" />
+                </div>
+            </div>
+
+
+            <!-- YENİ: BOTTOM CTA (Aksiyon Çağrısı) -->
+            <div class="bottom-cta-section"
+                style="text-align: center; padding: 80px 20px; background: linear-gradient(180deg, transparent 0%, rgba(var(--primary-color-rgb), 0.05) 100%); border-radius: 24px; margin-top: 80px; margin-bottom: 40px;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Hemen Üretmeye Başlayın</h2>
+                <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 30px auto;">
+                    Nexus Studio'nun gücünü kendi projelerinizde deneyimleyin. Üyelik gerektirmez, anında erişim
+                    sağlayın.</p>
+                <button class="btn btn-primary btn-large" onclick="switchSection('studio')">
+                    Stüdyoya Git
+                </button>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2: STÜDYO -->
+        <section id="studio" class="page-section">
+            <h2 class="section-title">Prompt Studio</h2>
+            <p class="section-sub">Seçimleriniz değiştikçe promtunuz otomatik güncellenir. Beğendiklerinizi kaydedin!
+            </p>
+            <div class="studio-tabs"
+                style="display: flex; gap: 2rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--border-color);">
+                <button class="studio-tab-btn active" onclick="switchStudioTab('visual')">Görsel Üretici</button>
+                <button class="studio-tab-btn" onclick="switchStudioTab('code')">Kod Üretici</button>
+            </div>
+            <div class="studio-container">
+                <div class="studio-panel" id="studio-visual">
+                    <div class="module-title">Görsel Prompt Üretici</div>
+                    <div class="form-group">
+                        <label for="v-topic">Konu</label>
+                        <input id="v-topic" type="text" placeholder="örn: dağda gün batımı"
+                            oninput="updateVisualPrompt()" />
+                        <small
+                            style="color: var(--text-muted); font-size: 0.8rem; display: block; margin-top: 0.3rem;">*En
+                            iyi sonuçlar için lütfen konuyu İngilizce giriniz.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="v-style">Sanat Stili</label>
+                        <select id="v-style" onchange="updateVisualPrompt()">
+                            <option value="">— Seçiniz —</option>
+                            <option value="photorealistic">Fotogerçekçi</option>
+                            <option value="oil painting">Yağlı Boya</option>
+                            <option value="watercolor">Suluboya</option>
+                            <option value="digital art">Dijital Sanat</option>
+                            <option value="anime">Anime</option>
+                            <option value="cinematic">Sinematik</option>
+                            <option value="concept art">Konsept Sanat</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="v-light">Işıklandırma</label>
+                        <select id="v-light" onchange="updateVisualPrompt()">
+                            <option value="">— Seçiniz —</option>
+                            <option value="golden hour lighting">Altın Saat</option>
+                            <option value="studio lighting">Stüdyo Işığı</option>
+                            <option value="dramatic lighting">Dramatik Işık</option>
+                            <option value="soft diffused light">Yumuşak Işık</option>
+                            <option value="neon lighting">Neon Işık</option>
+                            <option value="natural daylight">Doğal Gün Işığı</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="v-comp">Kompozisyon</label>
+                        <select id="v-comp" onchange="updateVisualPrompt()">
+                            <option value="">— Seçiniz —</option>
+                            <option value="wide angle shot">Geniş Açı</option>
+                            <option value="close-up">Yakın Plan</option>
+                            <option value="bird's eye view">Kuş Bakışı</option>
+                            <option value="symmetrical composition">Simetrik</option>
+                            <option value="rule of thirds">Üçler Kuralı</option>
+                        </select>
+                    </div>
+                    <label>Üretilen Prompt</label>
+                    <div class="result-box" id="visual-result">Yukarıdaki alanları doldurun, prompt otomatik
+                        oluşturulsun...</div>
+                    <div class="btn-row">
+                        <button class="btn btn-primary" onclick="savePrompt('visual')">Kaydet</button>
+                        <button class="btn btn-outline" onclick="copyPrompt('visual-result')">Kopyala</button>
+                    </div>
+                </div>
+
+                <div class="studio-panel" id="studio-code" style="display: none;">
+                    <div class="module-title">Kod &amp; Hata Ayıklama Üretici</div>
+                    <div class="form-group">
+                        <label for="c-lang">Programlama Dili</label>
+                        <select id="c-lang" onchange="updateCodePrompt()">
+                            <option value="">— Seçiniz —</option>
+                            <option value="JavaScript">JavaScript</option>
+                            <option value="Python">Python</option>
+                            <option value="TypeScript">TypeScript</option>
+                            <option value="Java">Java</option>
+                            <option value="C#">C#</option>
+                            <option value="Go">Go</option>
+                            <option value="Rust">Rust</option>
+                            <option value="SQL">SQL</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-task">İşlem Tipi</label>
+                        <select id="c-task" onchange="updateCodePrompt()">
+                            <option value="">— Seçiniz —</option>
+                            <option value="refactor">Yeniden Düzenle (Refactor)</option>
+                            <option value="debug">Hata Bul &amp; Düzelt (Debug)</option>
+                            <option value="optimize">Performans Optimizasyonu</option>
+                            <option value="document">Dökümantasyon Ekle</option>
+                            <option value="test">Test Yaz (Unit Test)</option>
+                            <option value="review">Kod İncelemesi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-level">Deneyim Seviyesi Çıktı İçin</label>
+                        <select id="c-level" onchange="updateCodePrompt()">
+                            <option value="junior developer">Junior Geliştirici</option>
+                            <option value="senior developer">Senior Geliştirici</option>
+                            <option value="tech lead">Teknik Lider</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="c-extra">Ek Bağlam (İsteğe Bağlı)</label>
+                        <input id="c-extra" type="text" placeholder="örn: React projesi, microservice mimarisi..."
+                            oninput="updateCodePrompt()" />
+                    </div>
+                    <label>Üretilen Prompt</label>
+                    <div class="result-box" id="code-result">Dil ve işlem tipini seçin, prompt otomatik oluşturulsun...
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-primary" onclick="savePrompt('code')">Kaydet</button>
+                        <button class="btn btn-outline" onclick="copyPrompt('code-result')">Kopyala</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:2.5rem">
+                <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:.5rem;">Kayıtlı Promptlarım <span
+                        class="count-badge" id="saved-count">0</span></h3>
+                <p style="font-size:.88rem;color:var(--text-muted);margin-bottom:1rem;">Tüm promptlarınız SQLite
+                    veritabanınıza güvenle kaydedilir.</p>
+                <button class="btn btn-danger" onclick="clearAllSaved()">Tümünü Sil</button>
+                <div class="saved-list" id="saved-list">
+                    <div class="empty-state">Henüz kayıtlı prompt yok. Yukarıdan bir prompt oluşturup kaydedin!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3: PROMPT MÜHENDİSLİĞİ -->
+        <section id="engineering" class="page-section">
+            <div class="docs-layout">
+                <aside class="docs-sidebar-left">
+                    <div class="docs-nav">
+                        <h4>Prompt Mühendisliği</h4>
+                        <ul class="docs-menu">
+                            <li><button class="docs-link active" data-doc="eng-temel">Etkili Prompt Yazma</button></li>
+                            <li><button class="docs-link" data-doc="eng-cot">Chain of Thought</button></li>
+                            <li><button class="docs-link" data-doc="eng-fewshot">Few-Shot Tekniği</button></li>
+                        </ul>
+                    </div>
+                    <div class="toc-container"
+                        style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                        <span class="toc-title"
+                            style="margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Bu
+                            Sayfada</span>
+                        <ul class="toc-menu" style="list-style: none; padding-left: 0;"></ul>
+                    </div>
+                </aside>
+                <div class="docs-content-area">
+                    <article id="doc-eng-temel" class="doc-article active">
+                        <h1 class="doc-title">Etkili Prompt Yazma Teknikleri</h1>
+                        <p class="doc-desc">Büyük dil modellerinden (LLM) en iyi sonuçları almak için bağlam, rol ve
+                            kısıtlamaları nasıl kullanacağınızı öğrenin.</p>
+
+                        <h2 id="eng-rol">Rol Tanımlama (Role Prompting)</h2>
+                        <p>Yapay zekaya uzman bir rol atayarak cevapların kalitesini ve odak noktasını artırabilirsiniz.
+                            Model, verdiğiniz role bürünerek daha teknik veya daha yaratıcı yanıtlar üretir.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>prompt_ornek_1.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Sen 15 yıllık deneyime sahip, React ve Node.js mimarilerinde uzmanlaşmış kıdemli bir (Senior) Full-Stack geliştiricisin. Aşağıdaki kodu incele ve potansiyel güvenlik açıklarını bul.</code></pre>
+                        </div>
+
+                        <h2 id="eng-baglam">Bağlam Verme (Context)</h2>
+                        <p>Modelin ne için çalıştığını bilmesi gerekir. Arka plan bilgisini ne kadar net verirseniz, o
+                            kadar isabetli bir çözüm alırsınız.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>prompt_ornek_2.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Bir e-ticaret sitesi geliştiriyorum ve sepet kısmında state yönetimi için Redux kullanıyorum. Binlerce ürün eklendiğinde performans sorunu yaşıyorum. İlgili reducer kodum aşağıdadır: ...</code></pre>
+                        </div>
+
+                        <h2 id="eng-kisitlama">Kısıtlamalar Belirleme</h2>
+                        <p>Modelin sınırlarını çizmek, alakasız veya çok uzun cevapların önüne geçer. Ne istediğinizi
+                            söylediğiniz kadar, ne istemediğinizi de belirtmelisiniz.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>prompt_ornek_3.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>✅ Yanıtı sadece JSON formatında ver.
+✅ En fazla 3 paragraf olsun.
+❌ Açıklama metni ekleme.</code></pre>
+                        </div>
+
+                        <h2 id="eng-format">Çıktı Formatını Şekillendirme</h2>
+                        <p>Büyük dil modelleri serbest metin üretmeye meyillidir. Eğer belirli bir formata ihtiyacınız
+                            varsa, bunu açıkça belirtmeniz gerekir. Örneğin Tablo, Markdown, CSV veya Liste formatları
+                            isteyebilirsiniz.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>format_ornek.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Aşağıdaki verileri analiz et ve bana sonuçları Markdown formatında bir tablo olarak sun. Tablonun sütunları sırasıyla: Ürün Adı, Kategori, Fiyat ve Stok Durumu olsun. Tablo dışında hiçbir açıklama yapma.</code></pre>
+                        </div>
+
+                        <h3 id="eng-ton">Ses ve Ton Ayarı (Tone of Voice)</h3>
+                        <p>Üreteceğiniz metnin hedef kitleye uygun olması için modelden belirli bir "ton"
+                            isteyebilirsiniz. Kurumsal bir e-posta ile eğlenceli bir blog yazısının tonu aynı olamaz.
+                        </p>
+                        <p>Örnek tonlar: <em>Profesyonel, Esprili, İkna edici, Akademik, Empatik, Destansı.</em></p>
+                    </article>
+
+                    <article id="doc-eng-cot" class="doc-article">
+                        <h1 class="doc-title">Chain of Thought (Adım Adım Düşünme)</h1>
+                        <p class="doc-desc">Modelin karmaşık problemleri çözerken akıl yürütme sürecini şeffaflaştırması
+                            tekniği.</p>
+                        <h2 id="eng-cot-nedir">Neden Gereklidir?</h2>
+                        <p>Matematiksel işlemler veya mantıksal çıkarımlarda, modelden doğrudan sonuç isterseniz hata
+                            yapma payı artar. Adım adım düşünmeye zorlamak doğruluğu kesinleştirir.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>prompt_cot.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Bu problemi adım adım çöz. Her adımı numaralandır ve nedenini açıkla. En sonda nihai kararı ver.</code></pre>
+                        </div>
+
+                        <h2 id="eng-cot-zero">Zero-Shot CoT Tekniği</h2>
+                        <p>Eğer modele örnek vermeden sadece mantıksal bir akış kurmasını istiyorsanız, prompt'un sonuna
+                            sihirli bir cümle ekleyebilirsiniz. Bu cümle, LLM'in matematiksel veya mantıksal hata yapma
+                            olasılığını %70'e kadar azaltır.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>zero_shot_cot.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Let's think step by step. (Hadi adım adım düşünelim.)</code></pre>
+                        </div>
+
+                        <h3 id="eng-cot-manuel">Manuel CoT (Örnekli Akıl Yürütme)</h3>
+                        <p>Modelin belirli bir problemi <em>nasıl</em> çözmesi gerektiğini kendi adımlarınızla
+                            göstererek yönlendirin.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>manuel_cot.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Soru: Ahmet'in 5 elması var. 2'sini yedi, sonra 3 tane daha aldı. Kaç elması kaldı?
+Adımlar: 
+1. Başlangıç: 5
+2. Yenen: 5 - 2 = 3
+3. Alınan: 3 + 3 = 6
+Cevap: 6
+
+Soru: [Sizin asıl sorunuz]
+Adımlar:</code></pre>
+                        </div>
+                    </article>
+
+                    <article id="doc-eng-fewshot" class="doc-article">
+                        <h1 class="doc-title">Few-Shot Tekniği</h1>
+                        <p class="doc-desc">Modele istediğiniz çıktı formatını birkaç örnek göstererek öğretme yöntemi.
+                        </p>
+                        <h2 id="eng-fewshot-ornek">Örnek Gösterimi</h2>
+                        <p>Modele uzun uzun kural anlatmak yerine direkt örneği vermek çok daha etkilidir:</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>prompt_fewshot.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Giriş: harika -> Çıktı: Pozitif
+Giriş: berbat -> Çıktı: Negatif
+Giriş: normal -> Çıktı: ?</code></pre>
+                        </div>
+
+                        <h2 id="eng-fewshot-json">JSON Çıktıları İçin Few-Shot</h2>
+                        <p>Yapay zekayı bir API gibi kullanırken, nesnelerin yapısını ve anahtar (key) isimlerini
+                            modelin kararına bırakmamak için 2-3 adet JSON örneği göstermek en güvenilir yoldur.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>json_fewshot.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Metin: "Ahmet dün İstanbul'da 2 adet bilgisayar aldı."
+JSON: {"isim": "Ahmet", "sehir": "İstanbul", "urun": "bilgisayar", "adet": 2}
+
+Metin: "Ayşe yarın Ankara'dan 1 araba kiralayacak."
+JSON: {"isim": "Ayşe", "sehir": "Ankara", "urun": "araba", "adet": 1}
+
+Metin: "Mehmet bugün İzmir'de 3 telefon sattı."
+JSON:</code></pre>
+                        </div>
+
+                        <h3 id="eng-fewshot-oneshot">One-Shot vs Few-Shot</h3>
+                        <p><strong>One-Shot</strong> sadece 1 örnek vermek anlamına gelir ve basit görevler için
+                            yeterlidir. Ancak kompleks eşleştirmelerde en az 3 ile 5 örnek (Few-Shot) kullanmak modelin
+                            bağlamı kesin olarak kavramasını sağlar.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4: GÖRSEL ÜRETİMİ -->
+        <section id="visual" class="page-section">
+            <div class="docs-layout">
+                <aside class="docs-sidebar-left">
+                    <div class="docs-nav">
+                        <h4>Görsel Üretim</h4>
+                        <ul class="docs-menu">
+                            <li><button class="docs-link active" data-doc="vis-sablonlar">Altın Şablonlar</button></li>
+                            <li><button class="docs-link" data-doc="vis-parametreler">Kamera &amp; Işık</button></li>
+                        </ul>
+                    </div>
+                    <div class="toc-container"
+                        style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                        <span class="toc-title"
+                            style="margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Bu
+                            Sayfada</span>
+                        <ul class="toc-menu" style="list-style: none; padding-left: 0;"></ul>
+                    </div>
+                </aside>
+                <div class="docs-content-area">
+                    <article id="doc-vis-sablonlar" class="doc-article active">
+                        <h1 class="doc-title">Görsel Üretim Şablonları</h1>
+                        <p class="doc-desc">Midjourney ve DALL-E için sinematik kalitede sonuçlar almanızı sağlayan
+                            hazır yapılar.</p>
+
+                        <h2 id="vis-mimari">Mimari ve Şehir Çekimleri</h2>
+                        <p>Gerçekçi yapılar ve şehir manzaraları elde etmek için aşağıdaki kalıbı kullanabilirsiniz.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>mimari.txt</span><button class="copy-btn">Kopyala</button>
+                            </div>
+                            <pre><code>[Bina türü], [şehir/bölge] mimarisi, [hava durumu], [saat], sinematik kompozisyon, photorealistic, 8K, Unreal Engine 5 render.</code></pre>
+                        </div>
+
+                        <h2 id="vis-portre">Portre Fotoğrafçılığı</h2>
+                        <p>Stüdyo kalitesinde insan yüzleri elde etmek için portre şablonu:</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>portre.txt</span><button class="copy-btn">Kopyala</button>
+                            </div>
+                            <pre><code>[Kişi tanımı], [duygu/ifade], stüdyo aydınlatması, bokeh arka plan, 85mm lens, hyperdetailed, sharp focus.</code></pre>
+                        </div>
+
+                        <h2 id="vis-kalite">Kalite Artırıcı Kelimeler</h2>
+                        <p>Görselin keskinliğini artırmak için eklenecek büyülü sözcükler:</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>kalite.txt</span><button class="copy-btn">Kopyala</button>
+                            </div>
+                            <pre><code>masterpiece, best quality, ultra-detailed, 8K resolution, sharp focus</code></pre>
+                        </div>
+
+                        <h2 id="vis-kamera">Kamera ve Lens Simülasyonu</h2>
+                        <p>Gerçek bir fotoğrafçı gibi düşünerek, modelden belirli lens açılarını ve kameraları taklit
+                            etmesini isteyebilirsiniz. Bu detaylar görselin profesyonelliğini anında artırır.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>kamera_lens.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Shot on 35mm lens, f/1.8 aperture, depth of field, macro photography, Hasselblad camera, cinematic lighting.</code></pre>
+                        </div>
+
+                        <h3 id="vis-stil">Sanat ve İllüstrasyon Stilleri</h3>
+                        <p>Eğer fotoğraf değil de sanatsal bir çalışma istiyorsanız, spesifik teknikleri veya ünlü
+                            sanatçıların stillerini referans gösterebilirsiniz. Örneğin: <em>Studio Ghibli style,
+                                Cyberpunk aesthetic, Watercolor painting, Synthwave.</em></p>
+                    </article>
+
+                    <article id="doc-vis-parametreler" class="doc-article">
+                        <h1 class="doc-title">Kamera ve Işık Ayarları</h1>
+                        <p class="doc-desc">Fotoğrafçılık terimlerini promptlara ekleyerek yapay zekayı bir yönetmen
+                            gibi yönlendirin.</p>
+
+                        <h2 id="vis-isik">Işıklandırma Terimleri</h2>
+                        <p>Doğru atmosferi yaratmak için şu kelimeleri promptunuzun sonuna ekleyin:</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>isik.txt</span><button class="copy-btn">Kopyala</button>
+                            </div>
+                            <pre><code>Golden hour (Altın saat)
+Cinematic lighting (Sinematik ışık)
+Neon glow (Neon parlaklığı)
+Soft diffused light (Yumuşak ışık)</code></pre>
+                        </div>
+
+                        <h2 id="vis-acilar">Kamera Açıları ve Çekim Türleri</h2>
+                        <p>Kameranın nerede konumlandığı, görselin hikayesini tamamen değiştirir.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>kamera_acilari.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Low angle shot (Aşağıdan yukarı, karakteri güçlü gösterir)
+High angle shot (Yukarıdan aşağı, karakteri savunmasız gösterir)
+Drone view / Bird's eye view (Kuş bakışı, harita veya şehir detayları için)
+Dutch angle (Eğik kamera açısı, gerginlik hissi verir)
+Over the shoulder (Omuz üstü çekim, diyalog hissiyatı)</code></pre>
+                        </div>
+
+                        <h3 id="vis-render">Render Motorları ve Çözünürlük</h3>
+                        <p>Görselin "dijital çizim" veya "fotoğraf" olup olmadığını kontrol etmek için 3D render
+                            komutlarını kullanabilirsiniz.</p>
+                        <p>Örnek Motorlar: <em>Unreal Engine 5 render, Octane Render, V-Ray, Ray tracing, 8K, 16K,
+                                highly detailed.</em></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 5: KOD & HATA AYIKLAMA -->
+        <section id="debug" class="page-section">
+            <div class="docs-layout">
+                <aside class="docs-sidebar-left">
+                    <div class="docs-nav">
+                        <h4>Kod Geliştirme</h4>
+                        <ul class="docs-menu">
+                            <li><button class="docs-link active" data-doc="dbg-hata">Hata Ayıklama (Debug)</button></li>
+                            <li><button class="docs-link" data-doc="dbg-refactor">Kod Refactoring</button></li>
+                        </ul>
+                    </div>
+                    <div class="toc-container"
+                        style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                        <span class="toc-title"
+                            style="margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Bu
+                            Sayfada</span>
+                        <ul class="toc-menu" style="list-style: none; padding-left: 0;"></ul>
+                    </div>
+                </aside>
+                <div class="docs-content-area">
+                    <article id="doc-dbg-hata" class="doc-article active">
+                        <h1 class="doc-title">Hata Ayıklama Stratejileri</h1>
+                        <p class="doc-desc">Yapay zeka ile hatalı kodları bulma ve onarma yöntemleri.</p>
+
+                        <h2 id="dbg-stack">Stack Trace Paylaşımı</h2>
+                        <p>Hatayı tanımlarken sadece "kod çalışmıyor" demek yerine, tam hata mesajını ve satır
+                            numarasını paylaşın.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>debug.txt</span><button class="copy-btn">Kopyala</button>
+                            </div>
+                            <pre><code>Aşağıdaki React bileşenimde "TypeError: Cannot read properties of undefined (reading 'map')" hatası alıyorum. İlgili veri servisten asenkron olarak geliyor. Hata şurada: ...</code></pre>
+                        </div>
+
+                        <h2 id="dbg-print">Log ve Print Mantığı ile Sorun Tespiti</h2>
+                        <p>Bazen hatanın nereden geldiğini anlamak zordur. Yapay zekadan, kodunuzun kritik noktalarına
+                            <code>console.log()</code> veya <code>print()</code> ekleyerek sorunu izole edecek bir
+                            versiyon yazmasını isteyebilirsiniz.
+                        </p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>log_prompt.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Veritabanına kayıt işlemi bazen başarısız oluyor ama hata dönmüyor. Aşağıdaki fonksiyona, verinin hangi aşamada kaybolduğunu bulmam için detaylı hata ayıklama (debug) logları ekler misin?</code></pre>
+                        </div>
+
+                        <h3 id="dbg-explain">Hatayı Anlamak (Explain Error)</h3>
+                        <p>Karşınıza daha önce hiç görmediğiniz bir hata çıktığında, sadece düzeltilmesini istemek
+                            yerine "Bu hatanın nedeni nedir ve bir daha nasıl önlerim?" diye sorarak öğrenme sürecinizi
+                            hızlandırabilirsiniz. Bu, bir geliştirici olarak yapay zekayı mentorunuz gibi kullanmanızı
+                            sağlar.</p>
+                    </article>
+
+                    <article id="doc-dbg-refactor" class="doc-article">
+                        <h1 class="doc-title">Refactoring ve Optimizasyon</h1>
+                        <p class="doc-desc">Çalışan kodu daha okunabilir ve performanslı hale getirmek.</p>
+
+                        <h2 id="dbg-solid">SOLID ve Temiz Kod</h2>
+                        <p>AI'dan kodunuzu belirli prensiplere göre yeniden yazmasını isteyin.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>refactor.txt</span><button class="copy-btn">Kopyala</button>
+                            </div>
+                            <pre><code>Aşağıdaki spagetti kodu SOLID prensiplerine uygun olarak sınıflara böl. DRY prensibine dikkat et ve gereksiz if-else bloklarını kaldır. Fonksiyonlar en fazla 20 satır olsun.</code></pre>
+                        </div>
+
+                        <h2 id="dbg-bigo">Algoritmik Optimizasyon (Big O Notation)</h2>
+                        <p>Çalışan ama yavaş olan kodlarınızı yapay zeka ile hızlandırın. Modelden döngüleri azaltmasını
+                            veya veri yapılarını değiştirmesini isteyebilirsiniz.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>optimizasyon.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Aşağıdaki iç içe geçmiş (O(n^2) karmaşıklığındaki) for döngülerini incele. Bu algoritmayı Hash Map veya Set kullanarak O(n) veya O(n log n) zaman karmaşıklığına indirecek şekilde optimize et.</code></pre>
+                        </div>
+
+                        <h3 id="dbg-docs">Tip Güvenliği ve JSDoc Ekleme</h3>
+                        <p>Kodunuzun başkaları (veya gelecekteki siz) tarafından daha rahat okunabilmesi için AI'dan
+                            dokümantasyon üretmesini isteyin.</p>
+                        <div class="doc-code-block">
+                            <div class="code-header"><span>jsdoc_typescript.txt</span><button
+                                    class="copy-btn">Kopyala</button></div>
+                            <pre><code>Aşağıdaki JavaScript fonksiyonlarına detaylı JSDoc yorum satırları ekle. Ayrıca kodun TypeScript'e uyumlu olması için gerekli Interface ve Type tanımlamalarını da oluştur.</code></pre>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6: NEXUS AI AJANI -->
+        <section id="ai-agent" class="page-section">
+            <div
+                style="min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative;">
+
+                <!-- Glowing effect -->
+                <div
+                    style="position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,112,243,0.1) 0%, rgba(0,0,0,0) 60%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 0;">
+                </div>
+
+                <div style="position: relative; z-index: 1;">
+                    <div style="margin-bottom: 2rem;">
+                        <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)"
+                            stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"
+                            style="filter: drop-shadow(0 0 15px rgba(0,112,243,0.4));">
+                            <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
+                            <path d="M12 12 2.1 7.1"></path>
+                            <path d="M12 12l9.9-4.9"></path>
+                            <circle cx="12" cy="12" r="3" fill="var(--bg-dark)"></circle>
+                        </svg>
+                    </div>
+
+                    <h1 style="font-size: 4rem; font-weight: 800; letter-spacing: -2px; margin-bottom: 1rem;">Nexus
+                        <span class="text-gradient">AI</span>
+                    </h1>
+
+                    <div
+                        style="display: inline-block; background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); padding: 0.6rem 2rem; border-radius: 30px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2.5rem; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+                        <span
+                            style="display: inline-block; width: 8px; height: 8px; background: var(--primary-color); border-radius: 50%; margin-right: 8px; box-shadow: 0 0 8px var(--primary-color);"></span>
+                        Geliştirme Aşamasında
+                    </div>
+
+                    <p
+                        style="font-size: 1.25rem; color: rgba(255,255,255,0.7); max-width: 650px; margin: 0 auto 3rem auto; line-height: 1.6; letter-spacing: -0.2px;">
+                        Şu anda mutfakta sıkıca çalışıyoruz. Doğrudan kodunuza entegre olabilen, hataları otonom
+                        çözen ve iş akışlarınızı otomatize eden <strong>yeni nesil yapay zeka asistanımız</strong> çok
+                        yakında hizmetinizde olacak.
+                    </p>
+
+                    <div
+                        style="display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap;">
+                        <input type="email" id="early-access-email" placeholder="E-posta adresiniz"
+                            style="padding: 0.9rem 1.5rem; border-radius: 8px; border: 1px solid #333; background: #0a0a0a; color: var(--text-main); width: 300px; font-size: 1rem; outline: none; transition: border-color 0.2s;">
+                        <button class="btn btn-primary" onclick="requestEarlyAccess()"
+                            style="padding: 0.9rem 2rem; font-size: 1rem; border-radius: 8px;">Erken Erişim
+                            İste</button>
+                    </div>
+                    <p id="early-access-message" style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">Spam yapmayız, sadece
+                        hazır olduğunda haber veririz.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

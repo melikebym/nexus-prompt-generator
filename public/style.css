@@ -1,0 +1,1051 @@
+/* Temel Ayarlar ve Değişkenler - Vercel / Anthropic İlhamlı Tasarım */
+:root {
+    --bg-dark: #000000;
+    --bg-card: #0a0a0a;
+    --text-main: #ededed;
+    --text-muted: #888888;
+    --primary-color: #0070f3;
+    --primary-hover: #3291ff;
+    --danger-color: #e5484d;
+    --danger-hover: #ce2c31;
+    --border-color: #222222;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 0.4rem 0.6rem;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    color: var(--text-main);
+}
+
+/* MAIN CONTENT */
+main {
+    margin-top: 80px;
+    padding: 2rem 5%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.page-section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.page-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.section-sub {
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+/* HERO SECTION - SADE, MODERN, İDDİALI */
+.hero {
+    text-align: center;
+    padding: 6rem 0 4rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-badge {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    padding: 0.4rem 1rem;
+    border-radius: 24px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+    display: inline-flex;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -2px;
+}
+
+.text-gradient {
+    background: linear-gradient(to right, #ffffff, #888888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 650px;
+    margin: 0 auto 2.5rem auto;
+    line-height: 1.6;
+    letter-spacing: -0.2px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn-large {
+    padding: 0.9rem 1.8rem;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background-color: var(--text-main);
+    color: var(--bg-dark);
+}
+
+.btn-primary:hover {
+    background-color: #cccccc;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: #444;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+.btn-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* MODERN GRID CARDS FOR HERO */
+.features-grid-modern {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.feature-card-modern {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.feature-card-modern:hover {
+    border-color: #444;
+}
+
+.feature-icon-wrapper {
+    background: rgba(255, 255, 255, 0.05);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.feature-card-modern h3 {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+.feature-card-modern p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* CARDS & GRIDS (REST OF PAGES) */
+.features,
+.studio-grid,
+.tips-grid,
+.guide-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.studio-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+.tips-grid,
+.guide-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.card,
+.tip-card {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.module-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.guide-section {
+    margin-bottom: 1.5rem;
+}
+
+.guide-section h3 {
+    font-size: 1rem;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.guide-section ul {
+    list-style-type: none;
+}
+
+.guide-section ul li {
+    position: relative;
+    padding-left: 1.2rem;
+    margin-bottom: 0.4rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.guide-section ul li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+}
+
+/* FORMS */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #444;
+}
+
+.result-box {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    border-radius: 6px;
+    min-height: 80px;
+    margin-top: 0.5rem;
+    font-family: monospace;
+    color: #a7f3d0;
+    font-size: 0.9rem;
+}
+
+/* SAVED LIST */
+.count-badge {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    vertical-align: middle;
+    border: 1px solid var(--border-color);
+}
+
+.saved-list {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.saved-item {
+    background-color: var(--bg-card);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.saved-item p {
+    font-family: monospace;
+    color: var(--text-main);
+    margin-top: 0.5rem;
+    white-space: pre-wrap;
+    font-size: 0.9rem;
+}
+
+.empty-state {
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.code-example {
+    background-color: #000000;
+    padding: 1rem;
+    border-radius: 6px;
+    font-family: monospace;
+    color: #a7f3d0;
+    margin-top: 1rem;
+    white-space: pre-wrap;
+    border: 1px solid var(--border-color);
+    font-size: 0.85rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .nav-inner {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    main {
+        margin-top: 120px;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-large {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* PRODUCT HIGHLIGHT (VERCEL INSPIRED) */
+.product-highlight {
+    margin-top: 6rem;
+    padding-top: 4rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.ph-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.ph-header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+}
+
+.ph-header p {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.ph-container {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+}
+
+.ph-tabs {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ph-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent;
+    text-align: left;
+    padding: 1.5rem;
+    border-radius: 0 12px 12px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-muted);
+}
+
+.ph-tab h4 {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.ph-tab p {
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.ph-tab:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.ph-tab.active {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+    border-left-color: var(--primary-color);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    color: var(--text-main);
+}
+
+.ph-visual {
+    flex: 1.5;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1rem;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ph-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: opacity 0.4s ease;
+}
+
+/* COMPANY SECTION */
+.company-section {
+    margin-top: 6rem;
+    padding-top: 4rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+.company-text {
+    flex: 1;
+}
+
+.company-text h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.company-text p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+}
+
+.company-stats {
+    display: flex;
+    gap: 2rem;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+    letter-spacing: -1px;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.company-image {
+    flex: 1;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.company-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.company-image:hover img {
+    transform: scale(1.05);
+}
+
+/* RESPONSIVE UPDATES FOR NEW SECTIONS */
+@media (max-width: 768px) {
+
+    .ph-container,
+    .company-section {
+        flex-direction: column;
+    }
+
+    .ph-visual {
+        width: 100%;
+    }
+
+    .docs-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .docs-sidebar-left {
+        position: relative;
+        top: 0;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding-right: 0;
+        padding-bottom: 1.5rem;
+    }
+}
+
+/* Sayfa içi linklere (TOC) tıklandığında başlıkların navbar altında kalmasını önlemek için */
+.doc-article h2,
+.doc-article h3 {
+    scroll-margin-top: 120px;
+}
+
+/* ============================================================
+   BÖLÜM 6: DOKÜMANTASYON & REHBERLER (Next.js Docs Stili)
+   Junior Dostu Yorumlar: Bu bölüm bir teknik döküman tasarımıdır.
+============================================================ */
+
+/* CSS Grid kullanarak 3 kolonlu (Sol Menü, Orta İçerik, Sağ Menü) bir yapı kuruyoruz */
+.docs-layout {
+    display: grid;
+    /* Sol menü: 240px, Orta alan: alabildiği kadar boşluk (1fr) */
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 3rem;
+    /* Kolonlar arası boşluk */
+    align-items: start;
+    text-align: left;
+    margin-top: 2rem;
+}
+
+/* --- SOL SİDEBAR --- */
+.docs-sidebar-left {
+    /* 'sticky' özelliği sayesinde aşağı kaydırdıkça ekranda asılı (sabit) kalır */
+    position: sticky;
+    top: 120px;
+    height: calc(100vh - 140px);
+    /* Ekranın altından taşmaması için yüksekliği sınırlandırdık */
+    overflow-y: auto;
+    /* İçerik uzunsa sadece bu kısım kaydırılabilsin */
+    border-right: 1px solid var(--border-color);
+    padding-right: 1.5rem;
+}
+
+/* Scrollbar tasarımlarını gizleyip daha estetik hale getiriyoruz (Webkit tabanlı tarayıcılar için) */
+.docs-sidebar-left::-webkit-scrollbar {
+    width: 4px;
+}
+
+.docs-sidebar-left::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+/* Sol menü kategori başlıkları */
+.docs-nav h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin: 1.5rem 0 0.5rem 0;
+}
+
+.docs-nav h4:first-child {
+    margin-top: 0;
+}
+
+.docs-menu {
+    list-style: none;
+    /* Noktaları kaldırır */
+}
+
+/* Tıklanabilir döküman linkleri (Butonlar) */
+.docs-link {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    text-align: left;
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    margin-bottom: 0.2rem;
+}
+
+.docs-link:hover {
+    background: rgba(255, 255, 255, 0.05);
+    /* Üzerine gelince hafif beyaz efekt */
+    color: var(--text-main);
+}
+
+/* Aktif (Şu an açık olan) sekme stili */
+.docs-link.active {
+    background: rgba(59, 130, 246, 0.1);
+    /* Vercel/Next tarzı hafif mavi arkaplan */
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+/* --- ORTA İÇERİK ALANI --- */
+.docs-content-area {
+    padding-bottom: 4rem;
+    min-height: 80vh;
+}
+
+/* Sadece 'active' class'ına sahip article görünür (SPA mantığı) */
+.doc-article {
+    display: none;
+    animation: fadeIn 0.3s ease;
+    /* Yumuşak açılış efekti */
+}
+
+.doc-article.active {
+    display: block;
+}
+
+.doc-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -1.5px;
+}
+
+.doc-desc {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 2rem;
+}
+
+.doc-article h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 2.5rem 0 1rem 0;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+.doc-article p {
+    color: rgba(255, 255, 255, 0.85);
+    /* Gözü yormaması için hafif şeffaf beyaz */
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+/* Paragraf içi vurgulu inline kod blokları `<p><code>...</code></p>` */
+.doc-article p code {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+    color: #a7f3d0;
+    /* Hafif yeşil tonu */
+}
+
+/* Geniş ve şık Kod Blokları (Next.js tarzı dark mode code block) */
+.doc-code-block {
+    background: #0a0a0a;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1.5rem 0 2.5rem 0;
+}
+
+/* Kod bloğu üstbilgi kısmı (Dosya adı ve kopyala butonu) */
+.code-header {
+    background: #151515;
+    padding: 0.6rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-family: monospace;
+}
+
+.code-header .copy-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.code-header .copy-btn:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.doc-code-block pre {
+    padding: 1.2rem;
+    overflow-x: auto;
+    /* Yatayda taşarsa scroll çıksın */
+    margin: 0;
+}
+
+.doc-code-block code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    /* Kod metni açık gri/beyaz */
+    line-height: 1.6;
+}
+
+/* --- SAĞ SİDEBAR KALDIRILDI (İçerik Sola Alındı) --- */
+.toc-container {
+    /* Artık sol menünün içinde yer aldığı için inline style ile üst boşluk verildi */
+}
+
+.toc-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+    display: block;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.toc-menu {
+    list-style: none;
+}
+
+.toc-menu li {
+    margin-bottom: 0.6rem;
+}
+
+.toc-menu a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: color 0.2s;
+    display: block;
+}
+
+.toc-menu a:hover {
+    color: var(--text-main);
+}
+
+/* RESPONSIVE (Mobil Uyumluluk) */
+@media (max-width: 992px) {
+
+    /* Tablet ve küçük ekranlarda sağ sidebar'ı (Bu Sayfada) gizleriz */
+    .docs-layout {
+        grid-template-columns: 200px 1fr;
+    }
+
+    .docs-sidebar-right {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Mobil cihazlarda sol menüyü üste alıp alt alta dizeriz */
+    .docs-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .docs-sidebar-left {
+        position: relative;
+        top: 0;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding-right: 0;
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
+    }
+}
+
+/* ============================================================
+   STUDIO TABS & PANELS (Minimalist Design)
+============================================================ */
+.studio-tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.studio-tab-btn:hover {
+    color: var(--text-main);
+    border-bottom-color: #444;
+}
+
+.studio-tab-btn.active {
+    color: var(--text-main);
+    border-bottom-color: var(--primary-color);
+}
+
+.studio-panel {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* LINEAR STYLE BENEFITS GRID */
+.linear-benefits-section {
+    margin: 6rem 0 2rem 0;
+    padding-top: 4rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.linear-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.linear-benefit-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.linear-benefit-card:hover {
+    border-color: #444;
+}
+
+.linear-benefit-figure {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    opacity: 0.7;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.linear-benefit-illustration {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    margin-bottom: 2rem;
+}
+
+.linear-benefit-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.linear-benefit-text h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.linear-benefit-text p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .linear-benefits-grid {
+        grid-template-columns: 1fr;
+    }
+}
